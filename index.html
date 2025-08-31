@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#0F172A',
+                        light: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #10B981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background-color: #1E293B;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3B82F6, #10B981);
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header/Navigation -->
+    <header class="fixed w-full z-50 bg-dark/90 backdrop-blur-sm border-b border-gray-800">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold gradient-text">Portfolio</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white">About</a>
+                        <a href="#services" class="nav-link text-gray-300 hover:text-white">Services</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-white">Projects</a>
+                        <a href="#testimonials" class="nav-link text-gray-300 hover:text-white">Testimonials</a>
+                        <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">About</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Services</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Projects</a>
+                <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Testimonials</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                    Hi, I'm <span class="gradient-text">Ariyan Shakil</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-400 mb-8">
+                    Student Of BUBT
+                </h2>
+                <p class="text-lg text-gray-400 mb-10 max-w-lg">
+                    I build exceptional digital experiences that are fast, accessible, visually appealing, and responsive.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="px-8 py-3 bg-primary hover:bg-blue-700 text-white font-medium rounded-lg transition duration-300">
+                        Contact Me
+                    </a>
+                    <a href="#projects" class="px-8 py-3 border border-gray-700 hover:border-primary text-white font-medium rounded-lg transition duration-300">
+                        View Work
+                    </a>
+                </div>
+                <div class="mt-12 flex justify-center md:justify-start space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-github fa-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-linkedin fa-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-twitter fa-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-dribbble fa-lg"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="w-full max-w-md mx-auto md:ml-auto">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-75 blur"></div>
+                        <div class="relative bg-dark rounded-2xl overflow-hidden border border-gray-800">
+                            <img src="shakil.png" 
+                                 alt="Developer working" 
+                                 class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-900/50 rounded-3xl my-12">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold tracking-wider uppercase text-primary">About Me</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Get to Know Me</h2>
+            <div class="mt-4 h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1">
+                <h3 class="text-2xl font-bold text-white mb-6">Who am I?</h3>
+                <p class="text-gray-400 mb-6">
+                    i am shakil.
+                </p>
+                <p class="text-gray-400 mb-8">
+                    I am a Student Of BUBT.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-center">
+                        <div class="mr-4 text-primary">
+                            <i class="fas fa-user-tie text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Full Name</h4>
+                            <p class="text-gray-400">Md.Shakil</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="mr-4 text-primary">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Email</h4>
+                            <p class="text-gray-400">shakilahmed5396@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="mr-4 text-primary">
+                            <i class="fas fa-phone-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Phone</h4>
+                            <p class="text-gray-400">01768072453</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="mr-4 text-primary">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Location</h4>
+                            <p class="text-gray-400">Dhaka,Bangladesh</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="cv.png" class="inline-flex items-center px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition duration-300">
+                    Download CV <i class="fas fa-download ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="order-1 lg:order-2">
+                <h3 class="text-2xl font-bold text-white mb-6">My Skills</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-white font-medium">Marketing</span>
+                            <span class="text-gray-400">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-white font-medium">Grapics Design</span>
+                            <span class="text-gray-400">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-white font-medium">Social Media Marketing</span>
+                            <span class="text-gray-400">90%</span>
+                        </div>c
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-white font-medium">Visa Documentation</span>
+                            <span class="text-gray-400">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-white font-medium">Coding</span>
+                            <span class="text-gray-400">20%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold tracking-wider uppercase text-primary">Experiance</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">I am Expert to this</h2>
+            <div class="mt-4 h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="bg-gray-900/50 p-8 rounded-xl border border-gray-800 hover:border-primary transition duration-300">
+                <div class="text-primary mb-4">
+                    <i class="fas fa-code text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Grapics designer</h3>
+                <p class="text-gray-400">
+                    Demo        is here
+                </p>
+            </div>             
+            <!-- Service 6 -->
+            <div class="bg-gray-900/50 p-8 rounded-xl border border-gray-800 hover:border-primary transition duration-300">
+                <div class="text-primary mb-4">
+                    <i class="fas fa-chart-line text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">Digital Marketing</h3>
+                <p class="text-gray-400">
+                    i Like Design.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-900/50 rounded-3xl my-12">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold tracking-wider uppercase text-primary">Portfolio</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">My Recent Work</h2>
+            <div class="mt-4 h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="project-card bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
+                <div class="overflow-hidden">
+                    <img src="Arduino Uno R3 (2).png" 
+                         alt="E-commerce Dashboard" 
+                         class="w-full h-48 object-cover transition duration-500 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Robo Tech Valley</h3>
+                    <p class="text-gray-400 mb-4">
+                        Product Design.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Product</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Robotics</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Valley</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
+                <div class="overflow-hidden">
+                    <img src="Basic to Advance course.png" 
+                         alt="Fitness App" 
+                         class="w-full h-48 object-cover transition duration-500 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Course</h3>
+                    <p class="text-gray-400 mb-4">
+                        Robo Tech Valley Course.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">React Native</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Firebase</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Redux</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
+                <div class="overflow-hidden">
+                    <img src="Certificate for jessore zonaL round.png" 
+                         alt="Travel Website" 
+                         class="w-full h-48 object-cover transition duration-500 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Certificate</h3>
+                    <p class="text-gray-400 mb-4">
+                        Robo Tech Valley Certificate.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Certificate</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Olympiad</span>
+                        <span class="px-3 py-1 bg-gray-800 text-primary text-sm rounded-full">Valley</span>
+                    </div>
+                </div>
+            </div>
+            
+           
+        
+        <div class="mt-12 text-center">
+            <a href="#" class="inline-flex items-center px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition duration-300">
+                View All Projects <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold tracking-wider uppercase text-primary">Testimonials</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">What Clients Say</h2>
+            <div class="mt-4 h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card bg-gray-900/50 p-8 rounded-xl border border-gray-800">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                        <img src="tuhin.png" alt="Sarah Johnson" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">Kamrul Islam</h4>
+                        <p class="text-gray-400 text-sm">Engeneer, Robo Tech Valley</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    "Good Design."
+                </p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card bg-gray-900/50 p-8 rounded-xl border border-gray-800">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                        <img src="Ayon.png" alt="Michael Chen" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">Ayon Basar</h4>
+                        <p class="text-gray-400 text-sm">Admin, Robo Tech Valley</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    "Better Design."
+                </p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card bg-gray-900/50 p-8 rounded-xl border border-gray-800">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                        <img src="hasib.png" alt="Emily Rodriguez" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">Abdul Hasib</h4>
+                        <p class="text-gray-400 text-sm">Engeneer, Robo Tech Valley</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    "Best Design."
+                </p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-900/50 rounded-3xl my-12">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold tracking-wider uppercase text-primary">Contact</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Get In Touch</h2>
+            <div class="mt-4 h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6">Let's Talk About Your Project</h3>
+                <p class="text-gray-400 mb-8">
+                    Have a project in mind or want to discuss potential collaboration? Feel free to reach out. I'm always open to new opportunities and interesting challenges.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="mr-4 text-primary mt-1">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Email</h4>
+                            <a href="mailto:alex@example.com" class="text-gray-400 hover:text-primary transition duration-300">shakilahmed5396@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-4 text-primary mt-1">
+                            <i class="fas fa-phone-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Phone</h4>
+                            <a href="tel:+15551234567" class="text-gray-400 hover:text-primary transition duration-300">01768072453</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-4 text-primary mt-1">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">Location</h4>
+                            <p class="text-gray-400">Dhaka,Bangladesh</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10">
+                    <h4 class="text-white font-medium mb-4">Follow Me</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/shakil5396" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-primary hover:bg-gray-700 transition duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-primary hover:bg-gray-700 transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.facebook.com/ariyanshakil5396" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-primary hover:bg-gray-700 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.facebook.com/ariyanshakil5396" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-primary hover:bg-gray-700 transition duration-300">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-white mb-1">Name</label>
+                            <input type="text" id="name" name="name" 
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition duration-300 text-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-white mb-1">Email</label>
+                            <input type="email" id="email" name="email" 
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition duration-300 text-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-white mb-1">Subject</label>
+                        <input type="text" id="subject" name="subject" 
+                               class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition duration-300 text-white">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-white mb-1">Message</label>
+                        <textarea id="message" name="message" rows="5" 
+                                  class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition duration-300 text-white"></textarea>
+                    </div>
+                    <button type="submit" 
+                            class="w-full px-6 py-3 bg-primary hover:bg-blue-700 text-white font-medium rounded-lg transition duration-300">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gray-800">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <a href="prot.png" class="flex items-center space-x-2 mb-4">
+                    <span class="text-2xl font-bold gradient-text">Portfolio</span>
+                </a>
+                <p class="text-gray-400">
+                    Creating digital experiences that are fast, accessible, visually appealing, and responsive.
+                </p>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-gray-400 hover:text-primary transition duration-300">Home</a></li>
+                    <li><a href="#about" class="text-gray-400 hover:text-primary transition duration-300">About</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-primary transition duration-300">Services</a></li>
+                    <li><a href="#projects" class="text-gray-400 hover:text-primary transition duration-300">Projects</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-primary transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Newsletter</h3>
+                <p class="text-gray-400 mb-4">
+                    Subscribe to my newsletter for the latest updates and articles.
+                </p>
+                <form class="flex">
+                    <input type="email" placeholder="Your email" 
+                           class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition duration-300 text-white w-full">
+                    <button type="submit" 
+                            class="px-4 py-2 bg-primary hover:bg-blue-700 text-white font-medium rounded-r-lg transition duration-300">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                &copy; 2025 shakil center. All rights reserved.
+            </p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/shakil5396" class="text-gray-400 hover:text-primary transition duration-300">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ariyanshakil007/" class="text-gray-400 hover:text-primary transition duration-300">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.facebook.com/ariyanshakil5396" class="text-gray-400 hover:text-primary transition duration-300">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.facebook.com/ariyanshakil5396" class="text-gray-400 hover:text-primary transition duration-300">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg hover:bg-blue-700 transition duration-300 hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        function animateSkillBars() {
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateSkillBars();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('#about').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
